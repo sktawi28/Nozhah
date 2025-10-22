@@ -27,6 +27,7 @@
             --color-bg: #f3f4f6; /* gray-100 */
             --color-card: #ffffff; /* white */
             --color-border: #e5e7eb; /* gray-200 */
+            --loader-color: #000; /* Loader color for light mode */
         }
         .dark {
             --color-primary: #60a5fa; /* blue-400 */
@@ -40,6 +41,7 @@
             --color-bg: #111827; /* gray-900 */
             --color-card: #1f2937; /* gray-800 */
             --color-border: #374151; /* gray-700 */
+            --loader-color: #fff; /* Loader color for dark mode */
         }
 
         /* تطبيق الألوان الأساسية */
@@ -97,16 +99,188 @@
             animation: fadeIn 0.5s ease-out forwards;
         }
         
-        /* Spinner for AI Assistant */
-        .loader {
-            width: 50px;
-            aspect-ratio: 1;
-            border-radius: 50%;
-            border: 8px solid;
-            border-color: var(--color-text) #0000;
-            animation: l1 1s infinite;
+       /* --- New Loader Styles --- */
+        #ai-result .loader-container { /* Container to center the loader */
+             display: flex;
+             flex-direction: column;
+             align-items: center;
+             justify-content: center;
+             min-height: 150px; /* Ensure enough height for the loader */
+             position: relative; /* Needed for absolute positioning of loader */
+             width: 100%;
         }
-        @keyframes l1 {to{transform: rotate(.5turn)}}
+
+        .ai-loader {
+            position: relative; 
+            animation: speeder .4s linear infinite;
+            transform-style: preserve-3d; 
+             margin-bottom: 1rem; 
+             transform: scale(0.6); /* --- Scale down the loader --- */
+             margin-top: -20px; /* Adjust top margin after scaling */
+        }
+        .ai-loader > span {
+            height: 5px;
+            width: 35px;
+            background: var(--loader-color);
+            position: absolute;
+            top: -19px;
+            left: 60px;
+            border-radius: 2px 10px 1px 0;
+        }
+        .ai-loader .base span {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-right: 100px solid var(--loader-color);
+            border-bottom: 6px solid transparent;
+        }
+        .ai-loader .base span:before {
+            content: "";
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: var(--loader-color);
+            position: absolute;
+            right: -110px;
+            top: -16px;
+        }
+        .ai-loader .base span:after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-top: 0 solid transparent;
+            border-right: 55px solid var(--loader-color);
+            border-bottom: 16px solid transparent;
+            top: -16px;
+            right: -98px;
+        }
+        .ai-loader .face {
+            position: absolute;
+            height: 12px;
+            width: 20px;
+            background: var(--loader-color);
+            border-radius: 20px 20px 0 0;
+            transform: rotate(-40deg);
+            right: -125px;
+            top: -15px;
+        }
+        .ai-loader .face:after {
+            content: "";
+            height: 12px;
+            width: 12px;
+            background: var(--loader-color);
+            right: 4px;
+            top: 7px;
+            position: absolute;
+            transform: rotate(40deg);
+            transform-origin: 50% 50%;
+            border-radius: 0 0 0 2px;
+        }
+        .ai-loader > span > span { /* Simplified selector */
+            width: 30px;
+            height: 1px;
+            background: var(--loader-color);
+            position: absolute;
+            animation: fazer1 .2s linear infinite;
+        }
+        .ai-loader > span > span:nth-child(2) {
+            top: 3px;
+            animation: fazer2 .4s linear infinite;
+        }
+        .ai-loader > span > span:nth-child(3) {
+            top: 1px;
+            animation: fazer3 .4s linear infinite;
+            animation-delay: -1s;
+        }
+        .ai-loader > span > span:nth-child(4) {
+            top: 4px;
+            animation: fazer4 1s linear infinite;
+            animation-delay: -1s;
+        }
+        @keyframes fazer1 {
+            0% { left: 0; }
+            100% { left: -80px; opacity: 0; }
+        }
+        @keyframes fazer2 {
+            0% { left: 0; }
+            100% { left: -100px; opacity: 0; }
+        }
+        @keyframes fazer3 {
+            0% { left: 0; }
+            100% { left: -50px; opacity: 0; }
+        }
+        @keyframes fazer4 {
+            0% { left: 0; }
+            100% { left: -150px; opacity: 0; }
+        }
+        @keyframes speeder {
+            0% { transform: translate(2px, 1px) rotate(0deg) scale(0.6); } /* Apply scale here */
+            10% { transform: translate(-1px, -3px) rotate(-1deg) scale(0.6); }
+            20% { transform: translate(-2px, 0px) rotate(1deg) scale(0.6); }
+            30% { transform: translate(1px, 2px) rotate(0deg) scale(0.6); }
+            40% { transform: translate(1px, -1px) rotate(1deg) scale(0.6); }
+            50% { transform: translate(-1px, 3px) rotate(-1deg) scale(0.6); }
+            60% { transform: translate(-1px, 1px) rotate(0deg) scale(0.6); }
+            70% { transform: translate(3px, 1px) rotate(-1deg) scale(0.6); }
+            80% { transform: translate(-2px, -1px) rotate(1deg) scale(0.6); }
+            90% { transform: translate(2px, 1px) rotate(0deg) scale(0.6); }
+            100% { transform: translate(1px, -2px) rotate(-1deg) scale(0.6); }
+        }
+        .longfazers { 
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden; 
+        }
+        .longfazers span {
+            position: absolute;
+            height: 2px;
+            width: 20%;
+            background: var(--loader-color);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .longfazers span:nth-child(1) {
+            top: 20%;
+            animation: lf .6s linear infinite;
+            animation-delay: -5s;
+        }
+        .longfazers span:nth-child(2) {
+            top: 40%;
+            animation: lf2 .8s linear infinite;
+            animation-delay: -1s;
+        }
+        .longfazers span:nth-child(3) {
+            top: 60%;
+            animation: lf3 .6s linear infinite;
+        }
+        .longfazers span:nth-child(4) {
+            top: 80%;
+            animation: lf4 .5s linear infinite;
+            animation-delay: -3s;
+        }
+        @keyframes lf {
+            0% { left: 150%; } 
+            100% { left: -50%; opacity: 0; }
+        }
+        @keyframes lf2 {
+            0% { left: 150%; }
+            100% { left: -50%; opacity: 0; }
+        }
+        @keyframes lf3 {
+            0% { left: 150%; }
+            100% { left: -25%; opacity: 0; }
+        }
+        @keyframes lf4 {
+            0% { left: 150%; }
+            100% { left: -25%; opacity: 0; }
+        }
+
 
         /* --- New Styles for Dark Mode Toggle --- */
         .switch {
@@ -116,6 +290,7 @@
             height: 40px;
             border: 1px solid rgb(58, 58, 58);
             border-radius: 22px;
+            flex-shrink: 0; /* Prevent shrinking in flex container */
         }
 
         .switch input {
@@ -337,27 +512,27 @@
         }
     </style>
 </head>
-<body>
+<body class="min-h-screen">
 
     <!-- Welcome Screen -->
-    <div id="welcome-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center transition-opacity duration-1000" style="background-color: var(--color-bg);">
-         <img src="صورة التطبيق.png" alt="Nozhah App Logo" class="w-48 h-48 md:w-64 md:h-64 rounded-full shadow-lg mb-6 object-cover">
-        <h1 class="text-3xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-green-400 to-orange-500" data-translate="appTitle">
+    <div id="welcome-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center transition-opacity duration-1000 p-4" style="background-color: var(--color-bg);">
+        <img src="صورة التطبيق.png" alt="Nozhah App Logo" class="w-48 h-48 md:w-64 md:h-64 rounded-full shadow-lg mb-6 object-cover">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-green-400 to-orange-500 text-center" data-translate="appTitle">
             نزهة
         </h1>
-        <p class="text-lg md:text-xl text-muted mt-4" data-translate="welcomeMessage">مرحبا بك في نزهة! رفيقك لتخطيط الرحلات.</p>
+        <p class="text-lg md:text-xl text-muted mt-4 text-center" data-translate="welcomeMessage">مرحبا بك في نزهة! رفيقك لتخطيط الرحلات.</p>
     </div>
 
     <div id="app-content" class="hidden">
         <div class="container mx-auto p-4 md:p-8 max-w-5xl">
             <!-- الرأسية: العنوان، مغير اللغة، والوضع الليلي -->
-            <header class="flex justify-between items-center mb-10">
-                <h1 class="text-2xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-green-400 to-orange-500" data-translate="appTitle">
+            <header class="flex flex-col sm:flex-row justify-between items-center mb-6 sm:mb-10 gap-4">
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-green-400 to-orange-500" data-translate="appTitle">
                     نزهة
                 </h1>
-                <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 sm:gap-4">
                     <div class="relative">
-                        <select id="language-switcher" class="bg-card border-themed text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 appearance-none select-field">
+                        <select id="language-switcher" class="bg-card border-themed text-xs sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2 sm:p-2.5 appearance-none select-field">
                             <option value="ar">العربية</option>
                             <option value="en">English</option>
                             <option value="ja">日本語</option>
@@ -404,131 +579,131 @@
 
             <!-- قسم الإدخال -->
             <main>
-                <div class="bg-card p-8 rounded-2xl shadow-xl shadow-slate-200/70 dark:shadow-black/60 border border-themed mb-10">
-                    <h2 class="text-2xl font-bold mb-6 text-center" data-translate="formTitle">خطط رحلتك المثالية</h2>
+                <div class="bg-card p-6 md:p-8 rounded-2xl shadow-xl shadow-slate-200/70 dark:shadow-black/60 border border-themed mb-10">
+                    <h2 class="text-xl md:text-2xl font-bold mb-6 text-center" data-translate="formTitle">خطط رحلتك المثالية</h2>
                     
-                    <div class="space-y-6">
+                    <div class="space-y-4 md:space-y-6">
                         <!-- Row 1: Country -->
                         <div>
                             <label for="country" class="block mb-2 text-sm font-medium" data-translate="countryLabel">اختر الدولة</label>
-                            <select id="country" class="input-field select-field rounded-xl p-3 w-full">
+                            <select id="country" class="input-field select-field rounded-xl p-3 w-full text-sm md:text-base">
                                 <option value="saudi" data-translate="countrySaudiArabia">المملكة العربية السعودية</option>
                                 <option value="canada" data-translate="countryCanada">كندا</option>
                             </select>
                         </div>
     
                         <!-- Row 2: Region & City -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                             <div>
                                 <label for="region" class="block mb-2 text-sm font-medium" data-translate="regionLabel">اختر المنطقة</label>
-                                <select id="region" class="input-field select-field rounded-xl p-3 w-full"></select>
+                                <select id="region" class="input-field select-field rounded-xl p-3 w-full text-sm md:text-base"></select>
                             </div>
                             <div>
                                 <label for="city" class="block mb-2 text-sm font-medium" data-translate="cityLabel">اختر المدينة</label>
-                                <select id="city" class="input-field select-field rounded-xl p-3 w-full"></select>
+                                <select id="city" class="input-field select-field rounded-xl p-3 w-full text-sm md:text-base"></select>
                             </div>
                         </div>
     
                         <!-- Row 3: People & Days -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                             <div>
                                 <label for="people" class="block mb-2 text-sm font-medium" data-translate="peopleLabel">عدد الأشخاص</label>
-                                <input type="number" id="people" class="input-field rounded-xl p-3 w-full" placeholder="1" min="1" dir="ltr">
+                                <input type="number" id="people" class="input-field rounded-xl p-3 w-full text-sm md:text-base" placeholder="0" min="1" dir="ltr">
                             </div>
                             <div>
                                 <label for="days" class="block mb-2 text-sm font-medium" data-translate="daysLabel">عدد الأيام</label>
-                                <input type="number" id="days" class="input-field rounded-xl p-3 w-full" placeholder="3" min="1" dir="ltr">
+                                <input type="number" id="days" class="input-field rounded-xl p-3 w-full text-sm md:text-base" placeholder="0" min="1" dir="ltr">
                             </div>
                         </div>
     
                         <!-- Row 4: Currency & Budget -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                             <div>
                                 <label for="currency" class="block mb-2 text-sm font-medium" data-translate="currencyLabel">العملة</label>
-                                <select id="currency" class="input-field select-field rounded-xl p-3 w-full"></select>
+                                <select id="currency" class="input-field select-field rounded-xl p-3 w-full text-sm md:text-base"></select>
                             </div>
                             <div>
                                 <label for="budget" class="block mb-2 text-sm font-medium" data-translate="budgetLabel">الميزانية اليومية للشخص</label>
-                                <input type="number" id="budget" class="input-field rounded-xl p-3 w-full" placeholder="500" dir="ltr">
+                                <input type="number" id="budget" class="input-field rounded-xl p-3 w-full text-sm md:text-base" placeholder="0" dir="ltr">
                             </div>
                         </div>
                     </div>
                                         
                     <!-- الاهتمامات -->
-                    <div class="mt-8">
-                        <h3 class="text-lg font-semibold mb-4" data-translate="interestsLabel">حدد اهتماماتك</h3>
-                        <div id="interests-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                    <div class="mt-6 md:mt-8">
+                        <h3 class="text-base md:text-lg font-semibold mb-3 md:mb-4" data-translate="interestsLabel">حدد اهتماماتك</h3>
+                        <div id="interests-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
                             <div class="flex items-center">
                                 <input id="interest-heritage" type="checkbox" value="heritage" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                                <label for="interest-heritage" class="ms-2 text-sm font-medium" data-translate="interestHeritage">تراث</label>
+                                <label for="interest-heritage" class="ms-2 text-xs sm:text-sm font-medium" data-translate="interestHeritage">تراث</label>
                             </div>
                             <div class="flex items-center">
                                 <input id="interest-museums" type="checkbox" value="museums" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                                <label for="interest-museums" class="ms-2 text-sm font-medium" data-translate="interestMuseums">متاحف</label>
+                                <label for="interest-museums" class="ms-2 text-xs sm:text-sm font-medium" data-translate="interestMuseums">متاحف</label>
                             </div>
                             <div class="flex items-center">
                                 <input id="interest-religious" type="checkbox" value="religious" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                                <label for="interest-religious" class="ms-2 text-sm font-medium" data-translate="interestReligious">ديني</label>
+                                <label for="interest-religious" class="ms-2 text-xs sm:text-sm font-medium" data-translate="interestReligious">ديني</label>
                             </div>
                             <div class="flex items-center">
                                 <input id="interest-entertainment" type="checkbox" value="entertainment" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                                <label for="interest-entertainment" class="ms-2 text-sm font-medium" data-translate="interestEntertainment">ترفيه</label>
+                                <label for="interest-entertainment" class="ms-2 text-xs sm:text-sm font-medium" data-translate="interestEntertainment">ترفيه</label>
                             </div>
                             <div class="flex items-center">
                                 <input id="interest-cafes" type="checkbox" value="cafes" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                                <label for="interest-cafes" class="ms-2 text-sm font-medium" data-translate="interestCafes">مقاهي</label>
+                                <label for="interest-cafes" class="ms-2 text-xs sm:text-sm font-medium" data-translate="interestCafes">مقاهي</label>
                             </div>
                             <div class="flex items-center">
                                 <input id="interest-shopping" type="checkbox" value="shopping" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                                <label for="interest-shopping" class="ms-2 text-sm font-medium" data-translate="interestShopping">أسواق</label>
+                                <label for="interest-shopping" class="ms-2 text-xs sm:text-sm font-medium" data-translate="interestShopping">أسواق</label>
                             </div>
                             <div class="flex items-center">
                                 <input id="interest-beaches" type="checkbox" value="beaches" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                                <label for="interest-beaches" class="ms-2 text-sm font-medium" data-translate="interestBeaches">شواطئ</label>
+                                <label for="interest-beaches" class="ms-2 text-xs sm:text-sm font-medium" data-translate="interestBeaches">شواطئ</label>
                             </div>
                             <div class="flex items-center">
                                 <input id="interest-food" type="checkbox" value="food" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                                <label for="interest-food" class="ms-2 text-sm font-medium" data-translate="interestFood">مطاعم</label>
+                                <label for="interest-food" class="ms-2 text-xs sm:text-sm font-medium" data-translate="interestFood">مطاعم</label>
                             </div>
                         </div>
                     </div>
 
-                    <button id="generate-plan" class="w-full mt-8 p-4 flex items-center justify-center gap-3 rounded-xl text-white font-bold text-lg transition-all duration-200 transform hover:-translate-y-1 active:translate-y-0" style="background-color: var(--color-primary);" onmouseover="this.style.backgroundColor='var(--color-primary-hover)';" onmouseout="this.style.backgroundColor='var(--color-primary)';">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L11.8 8.2a1.21 1.21 0 0 0 0 1.72l5.8 5.8a1.21 1.21 0 0 0 1.72 0l6.84-6.84a1.21 1.21 0 0 0 0-1.72Z"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M3 8h4"/><path d="M6 18.5 4 20"/><path d="m2 14 2 1.5"/><path d="M10 21.5 8 20"/><path d="m7 12 2-1.5"/></svg>
+                    <button id="generate-plan" class="w-full mt-6 md:mt-8 p-3 md:p-4 flex items-center justify-center gap-2 md:gap-3 rounded-xl text-white font-bold text-base md:text-lg transition-all duration-200 transform hover:-translate-y-1 active:translate-y-0" style="background-color: var(--color-primary);" onmouseover="this.style.backgroundColor='var(--color-primary-hover)';" onmouseout="this.style.backgroundColor='var(--color-primary)';">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" md:width="24" md:height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L11.8 8.2a1.21 1.21 0 0 0 0 1.72l5.8 5.8a1.21 1.21 0 0 0 1.72 0l6.84-6.84a1.21 1.21 0 0 0 0-1.72Z"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M3 8h4"/><path d="M6 18.5 4 20"/><path d="m2 14 2 1.5"/><path d="M10 21.5 8 20"/><path d="m7 12 2-1.5"/></svg>
                         <span data-translate="generateButton">إنشاء الجدول السياحي</span>
                     </button>
                 </div>
 
                 <!-- قسم عرض الجدول السياحي -->
-                <div id="plan-output" class="space-y-6">
+                <div id="plan-output" class="space-y-4 md:space-y-6">
                     <!-- سيتم تعبئة المحتوى هنا عبر جافاسكريبت -->
                 </div>
 
                 <!-- قسم مساعد الذكاء الاصطناعي -->
-                <div class="bg-card p-8 rounded-2xl shadow-xl shadow-slate-200/70 dark:shadow-black/60 border border-themed mt-10">
-                    <h2 class="text-2xl font-bold mb-4 text-center" data-translate="aiAssistantTitle">مساعدك السياحي الذكي</h2>
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <input type="text" id="ai-prompt" class="input-field w-full rounded-xl p-3" data-translate-placeholder="aiPlaceholder">
-                        <button id="ai-generate" class="p-3 px-6 rounded-xl text-white font-bold transition-transform transform hover:scale-105" data-translate="aiButton" style="background-color: var(--color-accent);" onmouseover="this.style.backgroundColor='var(--color-accent-hover)';" onmouseout="this.style.backgroundColor='var(--color-accent)';">
+                <div class="bg-card p-6 md:p-8 rounded-2xl shadow-xl shadow-slate-200/70 dark:shadow-black/60 border border-themed mt-8 md:mt-10">
+                    <h2 class="text-xl md:text-2xl font-bold mb-4 text-center" data-translate="aiAssistantTitle">مساعدك السياحي الذكي</h2>
+                    <div class="flex flex-col sm:flex-row gap-2 md:gap-4">
+                        <input type="text" id="ai-prompt" class="input-field w-full rounded-xl p-3 text-sm md:text-base" data-translate-placeholder="aiPlaceholder">
+                        <button id="ai-generate" class="p-3 px-4 sm:px-6 rounded-xl text-white font-bold text-sm md:text-base transition-transform transform hover:scale-105" data-translate="aiButton" style="background-color: var(--color-accent);" onmouseover="this.style.backgroundColor='var(--color-accent-hover)';" onmouseout="this.style.backgroundColor='var(--color-accent)';">
                             اسأل
                         </button>
                     </div>
-                    <div id="ai-result" class="mt-4 min-h-[100px] flex items-center justify-center">
+                    <div id="ai-result" class="mt-4 min-h-[150px] flex items-center justify-center text-sm md:text-base relative overflow-hidden"> {/* Added relative and overflow hidden */}
                         <!-- سيتم عرض النتائج هنا -->
                     </div>
                 </div>
                 
                 <!-- قسم محول العملات -->
-                <div class="bg-card p-8 rounded-2xl shadow-xl shadow-slate-200/70 dark:shadow-black/60 border border-themed mt-10">
-                    <h2 class="text-2xl font-bold mb-4 text-center" data-translate="converterTitle">محول العملات</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+                <div class="bg-card p-6 md:p-8 rounded-2xl shadow-xl shadow-slate-200/70 dark:shadow-black/60 border border-themed mt-8 md:mt-10">
+                    <h2 class="text-xl md:text-2xl font-bold mb-4 text-center" data-translate="converterTitle">محول العملات</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 items-end">
                         <div class="relative">
                             <label for="convert-amount" class="block mb-2 text-sm font-medium" data-translate="amountLabel">المبلغ</label>
-                            <input type="number" id="convert-amount" class="input-field w-full rounded-xl p-3" placeholder="100" dir="ltr">
+                            <input type="number" id="convert-amount" class="input-field w-full rounded-xl p-3 text-sm md:text-base" placeholder="0" dir="ltr">
                         </div>
                         <div class="relative">
                             <label for="from-currency" class="block mb-2 text-sm font-medium" data-translate="fromLabel">عملة المبلغ</label>
-                            <select id="from-currency" class="input-field select-field w-full rounded-xl p-3"></select>
+                            <select id="from-currency" class="input-field select-field w-full rounded-xl p-3 text-sm md:text-base"></select>
                         </div>
                     </div>
                     <div id="conversion-result" class="mt-4"></div>
@@ -544,7 +719,7 @@
             countryLabel: "اختر الدولة", countrySaudiArabia: "المملكة العربية السعودية", countryCanada: "كندا",
             regionLabel: "اختر المنطقة/المقاطعة", cityLabel: "اختر المدينة", daysLabel: "عدد الأيام", peopleLabel: "عدد الأشخاص", budgetLabel: "الميزانية اليومية للشخص", currencyLabel: "العملة",
             generateButton: "إنشاء الجدول السياحي",
-            planTitleMultiDay: (city, days, budget, currency) => `جدولك في ${city} لمدة ${days.toLocaleString('en-US')} أيام بميزانية ${budget.toLocaleString('en-US')} ${currency}/يوم`,
+            planTitleMultiDay: (city, days, budget, currency) => `جدولك في ${city} لمدة ${days.toLocaleString('en-US')} أيام بميزانية ${budget.toLocaleString('en-US')} ${currency}/يوم للشخص`, // Updated title
             day: (dayNumber) => `اليوم ${dayNumber.toLocaleString('en-US')}`,
             totalTripCost: "التكلفة الإجمالية للرحلة:",
             sar: "ريال سعودي", free: "مجاني", tickets: "التذاكر:", menu: "قائمة الطعام:",
@@ -553,7 +728,7 @@
             converterTitle: "محول العملات", amountLabel: "المبلغ", fromLabel: "عملة المبلغ",
             interestsLabel: "حدد اهتماماتك", interestHeritage: "تراث", interestMuseums: "متاحف", interestEntertainment: "ترفيه", interestCafes: "مقاهي", interestShopping: "أسواق", interestBeaches: "شواطئ", interestFood: "مطاعم", interestReligious: "ديني",
             aiAssistantTitle: "مساعدك السياحي الذكي", aiPlaceholder: "اسأل عن معلم سياحي محدد...", aiButton: "اسأل", aiError: "عذراً، لم أتمكن من العثور على معلومات. حاول مرة أخرى.", aiLoading: "لحظات، الذكاء الاصطناعي يبحث لك...",
-            aiInvalidCountry: (country) => `عذراً، يمكنني فقط تقديم معلومات عن المعالم السياحية في ${country}. يرجى اختيار معلم ضمن هذه الدولة.`,
+            aiInvalidCountryOrCanada: "عذراً، يمكنني فقط تقديم معلومات عن المعالم السياحية في المملكة العربية السعودية أو كندا.",
             bookNow: "احجز الآن",
             regionRiyadh: "منطقة الرياض", regionMakkah: "منطقة مكة المكرمة", regionMadinah: "منطقة المدينة المنورة", regionEastern: "المنطقة الشرقية", regionAsir: "منطقة عسير", regionTabuk: "منطقة تبوك", regionHail: "منطقة حائل", regionBaha: "منطقة الباحة", regionNajran: "منطقة نجران", regionJazan: "منطقة جازان",
             regionOntario: "أونتاريو", regionBritishColumbia: "كولومبيا البريطانية", regionQuebec: "كيبيك", regionAlberta: "ألبرتا", regionNovaScotia: "نوفا سكوشا", regionNorthwestTerritories: "الأقاليم الشمالية الغربية", regionManitoba: "مانيتوبا", regionPrinceEdwardIsland: "جزيرة الأمير إدوارد", regionSaskatchewan: "ساسكاتشوان", regionYukon: "يوكون", regionNewBrunswick: "نيو برونزويك",
@@ -567,13 +742,14 @@
             relaxation_kingabdullah_park: "استرخاء في حديقة الملك عبد الله", relaxation_high_park: "نزهة في هاي بارك", relaxation_jeddah_fountain: "مشاهدة نافورة الملك فهد", relaxation_jabal_al_nour: "زيارة جبل النور", relaxation_quba_mosque: "زيارة مسائية لمسجد قباء",
             menu_shakshouka: "شكشوكة", menu_foul: "فول", menu_tamees: "تميس", menu_kabsa: "كبسة", menu_jareesh: "جريش", menu_broasted: "بروستد", menu_fries: "بطاطس مقلية",
             menu_coffee: "قهوة", menu_donut: "دونات", menu_poutine_classic: "بوتين كلاسيك", menu_poutine_sausage: "بوتين بالنقانق", menu_steak_ny: "ستيك نيويورك", menu_steak_ribeye: "ستيك ريب آي", menu_salad: "سلطة",
+             people_singular: "شخص", people_plural: "أشخاص", // Added for total cost display
         },
         en: {
             appTitle: "Nozhah", welcomeMessage: "Welcome to Nozhah! Your travel planning companion.", formTitle: "Plan Your Perfect Trip",
             countryLabel: "Choose Country", countrySaudiArabia: "Saudi Arabia", countryCanada: "Canada",
             regionLabel: "Choose Region/Province", cityLabel: "Choose a City", daysLabel: "Number of Days", peopleLabel: "Number of People", budgetLabel: "Daily Budget per Person", currencyLabel: "Currency",
             generateButton: "Generate Itinerary",
-            planTitleMultiDay: (city, days, budget, currency) => `Your ${days.toLocaleString('en-US')}-day Itinerary in ${city} with a ${budget.toLocaleString('en-US')} ${currency}/day budget`,
+            planTitleMultiDay: (city, days, budget, currency) => `Your ${days.toLocaleString('en-US')}-day Itinerary in ${city} with a ${budget.toLocaleString('en-US')} ${currency}/day budget per person`, // Updated title
             day: (dayNumber) => `Day ${dayNumber.toLocaleString('en-US')}`,
             totalTripCost: "Total Estimated Trip Cost:",
             sar: "SAR", free: "Free", tickets: "Tickets:", menu: "Menu:",
@@ -582,7 +758,7 @@
             converterTitle: "Currency Converter", amountLabel: "Amount", fromLabel: "Amount Currency",
             interestsLabel: "Select Your Interests", interestHeritage: "Heritage", interestMuseums: "Museums", interestEntertainment: "Entertainment", interestCafes: "Cafes", interestShopping: "Markets", interestBeaches: "Beaches", interestFood: "Restaurants", interestReligious: "Religious",
             aiAssistantTitle: "Your Smart Travel Assistant", aiPlaceholder: "Ask about a specific landmark...", aiButton: "Ask", aiError: "Sorry, I couldn't find any information. Please try again.", aiLoading: "Just a moment, the AI is searching for you...",
-            aiInvalidCountry: (country) => `Sorry, I can only provide information about landmarks in ${country}. Please choose a landmark within that country.`,
+             aiInvalidCountryOrCanada: "Sorry, I can only provide information about landmarks in Saudi Arabia or Canada.",
             bookNow: "Book Now",
             regionRiyadh: "Riyadh Province", regionMakkah: "Makkah Province", regionMadinah: "Madinah Province", regionEastern: "Eastern Province", regionAsir: "Asir Province", regionTabuk: "Tabuk Province", regionHail: "Hail Province", regionBaha: "Al-Baha Province", regionNajran: "Najran Province", regionJazan: "Jazan Province",
             regionOntario: "Ontario", regionBritishColumbia: "British Columbia", regionQuebec: "Quebec", regionAlberta: "Alberta", regionNovaScotia: "Nova Scotia", regionNorthwestTerritories: "Northwest Territories", regionManitoba: "Manitoba", regionPrinceEdwardIsland: "Prince Edward Island", regionSaskatchewan: "Saskatchewan", regionYukon: "Yukon", regionNewBrunswick: "New Brunswick",
@@ -596,13 +772,15 @@
             relaxation_kingabdullah_park: "Relax at King Abdullah Park", relaxation_high_park: "Stroll in High Park", relaxation_jeddah_fountain: "Watch King Fahd's Fountain", relaxation_jabal_al_nour: "Visit Jabal al-Nour", relaxation_quba_mosque: "Evening visit to Quba Mosque",
             menu_shakshouka: "Shakshouka", menu_foul: "Foul", menu_tamees: "Tamees", menu_kabsa: "Kabsa", menu_jareesh: "Jareesh", menu_broasted: "Broasted Chicken", menu_fries: "French Fries",
             menu_coffee: "Coffee", menu_donut: "Donut", menu_poutine_classic: "Classic Poutine", menu_poutine_sausage: "Poutine with Sausage", menu_steak_ny: "New York Steak", menu_steak_ribeye: "Ribeye Steak", menu_salad: "Salad",
+            people_singular: "person", people_plural: "people", // Added for total cost display
         },
+        // --- Other language translations remain the same ---
         ja: {
             appTitle: "Nozhah", welcomeMessage: "Nozhahへようこそ！あなたの旅行計画パートナー。", formTitle: "完璧な旅行を計画する",
             countryLabel: "国を選択", countrySaudiArabia: "サウジアラビア", countryCanada: "カナダ",
             regionLabel: "地域/州を選択", cityLabel: "都市を選択", daysLabel: "日数", peopleLabel: "人数", budgetLabel: "一人当たりの日予算", currencyLabel: "通貨",
             generateButton: "旅程を作成",
-            planTitleMultiDay: (city, days, budget, currency) => `${city}での${days.toLocaleString('en-US')}日間の旅程、予算${budget.toLocaleString('en-US')} ${currency}/日`,
+            planTitleMultiDay: (city, days, budget, currency) => `${city}での${days.toLocaleString('en-US')}日間の旅程、予算${budget.toLocaleString('en-US')} ${currency}/日/人`, // Updated title
             day: (dayNumber) => `${dayNumber.toLocaleString('en-US')}日目`,
             totalTripCost: "推定旅行総費用:",
             sar: "SAR", free: "無料", tickets: "チケット:", menu: "メニュー:",
@@ -611,16 +789,17 @@
             converterTitle: "通貨換算", amountLabel: "金額", fromLabel: "金額の通貨",
             interestsLabel: "興味を選択", interestHeritage: "遺産", interestMuseums: "博物館", interestEntertainment: "エンターテイメント", interestCafes: "カフェ", interestShopping: "市場", interestBeaches: "ビーチ", interestFood: "レストラン", interestReligious: "宗教的",
             aiAssistantTitle: "スマートトラベルアシスタント", aiPlaceholder: "特定のランドマークについて質問する...", aiButton: "質問", aiError: "申し訳ありませんが、情報が見つかりませんでした。もう一度お試しください。", aiLoading: "AIが検索中です。しばらくお待ちください...",
-            aiInvalidCountry: (country) => `申し訳ありませんが、${country}のランドマークに関する情報のみ提供できます。その国内のランドマークを選択してください。`,
+            aiInvalidCountryOrCanada: "申し訳ありませんが、サウジアラビアまたはカナダのランドマークに関する情報のみ提供できます。",
             bookNow: "今すぐ予約",
             activity_umrah: "ウムラを遂行する", heritage_clock_tower_museum: "クロックタワー博物館を訪問", dinner_haram_view: "ハラムの景色を望むディナー",
+            people_singular: "人", people_plural: "人", // Assuming same word for singular/plural in this context
         },
         es: {
             appTitle: "Nozhah", welcomeMessage: "¡Bienvenido a Nozhah! Tu compañero de planificación de viajes.", formTitle: "Planifica Tu Viaje Perfecto",
             countryLabel: "Elige País", countrySaudiArabia: "Arabia Saudita", countryCanada: "Canadá",
             regionLabel: "Elige Región/Provincia", cityLabel: "Elige una Ciudad", daysLabel: "Número de Días", peopleLabel: "Número de Personas", budgetLabel: "Presupuesto Diario por Persona", currencyLabel: "Moneda",
             generateButton: "Generar Itinerario",
-            planTitleMultiDay: (city, days, budget, currency) => `Tu Itinerario de ${days.toLocaleString('en-US')} días en ${city} con un presupuesto de ${budget.toLocaleString('en-US')} ${currency}/día`,
+            planTitleMultiDay: (city, days, budget, currency) => `Tu Itinerario de ${days.toLocaleString('en-US')} días en ${city} con un presupuesto de ${budget.toLocaleString('en-US')} ${currency}/día por persona`, // Updated title
             day: (dayNumber) => `Día ${dayNumber.toLocaleString('en-US')}`,
             totalTripCost: "Costo Total Estimado del Viaje:",
             sar: "SAR", free: "Gratis", tickets: "Entradas:", menu: "Menú:",
@@ -629,16 +808,17 @@
             converterTitle: "Conversor de Divisas", amountLabel: "Cantidad", fromLabel: "Moneda de la Cantidad",
             interestsLabel: "Selecciona Tus Intereses", interestHeritage: "Patrimonio", interestMuseums: "Museos", interestEntertainment: "Entretenimiento", interestCafes: "Cafés", interestShopping: "Mercados", interestBeaches: "Playas", interestFood: "Restaurantes", interestReligious: "Religioso",
             aiAssistantTitle: "Tu Asistente de Viaje Inteligente", aiPlaceholder: "Pregunta sobre un punto de referencia específico...", aiButton: "Preguntar", aiError: "Lo siento, no pude encontrar información. Por favor, inténtalo de nuevo.", aiLoading: "Un momento, la IA está buscando por ti...",
-            aiInvalidCountry: (country) => `Lo siento, solo puedo proporcionar información sobre lugares de interés en ${country}. Por favor, elija un lugar de interés dentro de ese país.`,
+            aiInvalidCountryOrCanada: "Lo siento, solo puedo proporcionar información sobre puntos de referencia en Arabia Saudita o Canadá.",
             bookNow: "Reservar ahora",
             activity_umrah: "Realizar la Umrah", heritage_clock_tower_museum: "Visitar el Museo de la Torre del Reloj", dinner_haram_view: "Cena con vistas al Haram",
+            people_singular: "persona", people_plural: "personas",
         },
         it: {
             appTitle: "Nozhah", welcomeMessage: "Benvenuto in Nozhah! Il tuo compagno di viaggio.", formTitle: "Pianifica il Tuo Viaggio Perfetto",
             countryLabel: "Scegli Paese", countrySaudiArabia: "Arabia Saudita", countryCanada: "Canada",
             regionLabel: "Scegli Regione/Provincia", cityLabel: "Scegli una Città", daysLabel: "Numero di Giorni", peopleLabel: "Numero di Persone", budgetLabel: "Budget Giornaliero a Persona", currencyLabel: "Valuta",
             generateButton: "Genera Itinerario",
-            planTitleMultiDay: (city, days, budget, currency) => `Il tuo itinerario di ${days.toLocaleString('en-US')} giorni a ${city} con un budget di ${budget.toLocaleString('en-US')} ${currency}/giorno`,
+            planTitleMultiDay: (city, days, budget, currency) => `Il tuo itinerario di ${days.toLocaleString('en-US')} giorni a ${city} con un budget di ${budget.toLocaleString('en-US')} ${currency}/giorno a persona`, // Updated title
             day: (dayNumber) => `Giorno ${dayNumber.toLocaleString('en-US')}`,
             totalTripCost: "Costo Totale Stimato del Viaggio:",
             sar: "SAR", free: "Gratuito", tickets: "Biglietti:", menu: "Menu:",
@@ -647,16 +827,17 @@
             converterTitle: "Convertitore di Valuta", amountLabel: "Importo", fromLabel: "Valuta dell'Importo",
             interestsLabel: "Seleziona i Tuoi Interessi", interestHeritage: "Patrimonio", interestMuseums: "Musei", interestEntertainment: "Intrattenimento", interestCafes: "Caffè", interestShopping: "Mercati", interestBeaches: "Spiagge", interestFood: "Ristoranti", interestReligious: "Religioso",
             aiAssistantTitle: "Il Tuo Assistente di Viaggio Intelligente", aiPlaceholder: "Chiedi di un punto di riferimento specifico...", aiButton: "Chiedi", aiError: "Spiacente, non sono riuscito a trovare alcuna informazione. Riprova.", aiLoading: "Un momento, l'IA sta cercando per te...",
-            aiInvalidCountry: (country) => `Spiacente, posso fornire informazioni solo sui punti di riferimento in ${country}. Si prega di scegliere un punto di riferimento all'interno di quel paese.`,
+            aiInvalidCountryOrCanada: "Spiacenti, posso fornire informazioni solo sui punti di riferimento in Arabia Saudita o Canada.",
             bookNow: "Prenota ora",
             activity_umrah: "Eseguire l'Umrah", heritage_clock_tower_museum: "Visitare il Museo della Torre dell'Orologio", dinner_haram_view: "Cena con vista sull'Haram",
+            people_singular: "persona", people_plural: "persone",
         },
         pt: {
             appTitle: "Nozhah", welcomeMessage: "Bem-vindo ao Nozhah! Seu companheiro de planejamento de viagens.", formTitle: "Planeje Sua Viagem Perfeita",
             countryLabel: "Escolha o País", countrySaudiArabia: "Arábia Saudita", countryCanada: "Canadá",
             regionLabel: "Escolha a Região/Província", cityLabel: "Escolha uma Cidade", daysLabel: "Número de Dias", peopleLabel: "Número de Pessoas", budgetLabel: "Orçamento Diário por Pessoa", currencyLabel: "Moeda",
             generateButton: "Gerar Roteiro",
-            planTitleMultiDay: (city, days, budget, currency) => `Seu roteiro de ${days.toLocaleString('en-US')} dias em ${city} com um orçamento de ${budget.toLocaleString('en-US')} ${currency}/dia`,
+            planTitleMultiDay: (city, days, budget, currency) => `Seu roteiro de ${days.toLocaleString('en-US')} dias em ${city} com um orçamento de ${budget.toLocaleString('en-US')} ${currency}/dia por pessoa`, // Updated title
             day: (dayNumber) => `Dia ${dayNumber.toLocaleString('en-US')}`,
             totalTripCost: "Custo Total Estimado da Viagem:",
             sar: "SAR", free: "Grátis", tickets: "Ingressos:", menu: "Menu:",
@@ -665,16 +846,17 @@
             converterTitle: "Conversor de Moedas", amountLabel: "Valor", fromLabel: "Moeda do Valor",
             interestsLabel: "Selecione Seus Interesses", interestHeritage: "Patrimônio", interestMuseums: "Museus", interestEntertainment: "Entretenimento", interestCafes: "Cafés", interestShopping: "Mercados", interestBeaches: "Praias", interestFood: "Restaurantes", interestReligious: "Religioso",
             aiAssistantTitle: "Seu Assistente de Viagem Inteligente", aiPlaceholder: "Pergunte sobre um marco específico...", aiButton: "Perguntar", aiError: "Desculpe, não consegui encontrar nenhuma informação. Por favor, tente novamente.", aiLoading: "Um momento, a IA está pesquisando para você...",
-            aiInvalidCountry: (country) => `Desculpe, só posso fornecer informações sobre marcos em ${country}. Por favor, escolha um marco dentro desse país.`,
+            aiInvalidCountryOrCanada: "Desculpe, só posso fornecer informações sobre pontos turísticos na Arábia Saudita ou no Canadá.",
             bookNow: "Reserve agora",
             activity_umrah: "Realizar a Umrah", heritage_clock_tower_museum: "Visitar o Museu da Torre do Relógio", dinner_haram_view: "Jantar com vista para o Haram",
+            people_singular: "pessoa", people_plural: "pessoas",
         },
         ko: {
             appTitle: "Nozhah", welcomeMessage: "Nozhah에 오신 것을 환영합니다! 당신의 여행 계획 동반자.", formTitle: "완벽한 여행 계획하기",
             countryLabel: "국가 선택", countrySaudiArabia: "사우디아라비아", countryCanada: "캐나다",
             regionLabel: "지역/주 선택", cityLabel: "도시 선택", daysLabel: "일수", peopleLabel: "인원 수", budgetLabel: "1인당 일일 예산", currencyLabel: "통화",
             generateButton: "여행 일정 생성",
-            planTitleMultiDay: (city, days, budget, currency) => `${city}에서의 ${days.toLocaleString('en-US')}일간 여행 일정, 예산 ${budget.toLocaleString('en-US')} ${currency}/일`,
+            planTitleMultiDay: (city, days, budget, currency) => `${city}에서의 ${days.toLocaleString('en-US')}일간 여행 일정, 예산 ${budget.toLocaleString('en-US')} ${currency}/일/인`, // Updated title
             day: (dayNumber) => `${dayNumber.toLocaleString('en-US')}일차`,
             totalTripCost: "예상 총 여행 비용:",
             sar: "SAR", free: "무료", tickets: "티켓:", menu: "메뉴:",
@@ -683,16 +865,17 @@
             converterTitle: "환율 변환기", amountLabel: "금액", fromLabel: "금액 통화",
             interestsLabel: "관심사 선택", interestHeritage: "유산", interestMuseums: "박물관", interestEntertainment: "엔터테인먼트", interestCafes: "카페", interestShopping: "시장", interestBeaches: "해변", interestFood: "레스토랑", interestReligious: "종교",
             aiAssistantTitle: "스마트 여행 도우미", aiPlaceholder: "특정 랜드마크에 대해 물어보세요...", aiButton: "질문하기", aiError: "죄송합니다, 정보를 찾을 수 없습니다. 다시 시도해 주세요.", aiLoading: "잠시만 기다려주세요, AI가 검색 중입니다...",
-            aiInvalidCountry: (country) => `죄송합니다, ${country}에 있는 랜드마크에 대한 정보만 제공할 수 있습니다. 해당 국가 내의 랜드마크를 선택하십시오.`,
+            aiInvalidCountryOrCanada: "죄송합니다. 사우디아라비아 또는 캐나다의 랜드마크에 대한 정보만 제공할 수 있습니다.",
             bookNow: "지금 예약",
             activity_umrah: "움라 수행", heritage_clock_tower_museum: "시계탑 박물관 방문", dinner_haram_view: "하람 전망의 저녁 식사",
+            people_singular: "명", people_plural: "명",
         },
         zh: {
             appTitle: "Nozhah", welcomeMessage: "欢迎来到Nozhah！您的旅行计划伴侣。", formTitle: "规划您的完美旅程",
             countryLabel: "选择国家", countrySaudiArabia: "沙特阿拉伯", countryCanada: "加拿大",
             regionLabel: "选择地区/省份", cityLabel: "选择城市", daysLabel: "天数", peopleLabel: "人数", budgetLabel: "每人每日预算", currencyLabel: "货币",
             generateButton: "生成行程",
-            planTitleMultiDay: (city, days, budget, currency) => `您在${city}的${days.toLocaleString('en-US')}天行程，预算为${budget.toLocaleString('en-US')} ${currency}/天`,
+            planTitleMultiDay: (city, days, budget, currency) => `您在${city}的${days.toLocaleString('en-US')}天行程，预算为${budget.toLocaleString('en-US')} ${currency}/天/人`, // Updated title
             day: (dayNumber) => `第 ${dayNumber.toLocaleString('en-US')} 天`,
             totalTripCost: "预计总旅行费用：",
             sar: "沙特里亚尔", free: "免费", tickets: "门票：", menu: "菜单：",
@@ -701,9 +884,10 @@
             converterTitle: "货币转换器", amountLabel: "金额", fromLabel: "金额货币",
             interestsLabel: "选择您的兴趣", interestHeritage: "遗产", interestMuseums: "博物馆", interestEntertainment: "娱乐", interestCafes: "咖啡馆", interestShopping: "市场", interestBeaches: "海滩", interestFood: "餐厅", interestReligious: "宗教",
             aiAssistantTitle: "您的智能旅行助手", aiPlaceholder: "询问有关特定地标的信息...", aiButton: "询问", aiError: "抱歉，我找不到任何信息。请再试一次。", aiLoading: "请稍候，人工智能正在为您搜索...",
-            aiInvalidCountry: (country) => `抱歉，我只能提供有关${country}地标的信息。请选择该国家/地区内的地标。`,
+            aiInvalidCountryOrCanada: "抱歉，我只能提供有关沙特阿拉伯或加拿大地标的信息。",
             bookNow: "现在预订",
             activity_umrah: "进行副朝", heritage_clock_tower_museum: "参观钟楼博物馆", dinner_haram_view: "享用可欣赏禁寺景色的晚餐",
+            people_singular: "人", people_plural: "人",
         }
     };
 
@@ -839,7 +1023,9 @@
             const translation = (translations[selectedLang] && translations[selectedLang][key]) || translations['en'][key] || translations['ar'][key];
             if (translation && typeof translation !== 'function') { 
                 el.textContent = translation; 
-            } 
+            } else if (translation && typeof translation === 'function') {
+                 // Special handling for function-based translations if needed later
+            }
         }); 
         document.querySelectorAll('[data-translate-placeholder]').forEach(el => {
             const key = el.getAttribute('data-translate-placeholder');
@@ -893,74 +1079,166 @@
         const currency = currencySelect.value;
         const lang = languageSwitcher.value;
         const days = parseInt(daysInput.value) || 1;
-        
-        const budgetInSAR = budget / exchangeRates[currency];
+        const people = parseInt(peopleInput.value) || 1; // Get number of people
 
-        if (isNaN(budget) || budget < 0) {
+        // Calculate total daily budget for all people in SAR
+        const personDailyBudgetInSAR = budget / exchangeRates[currency];
+        const totalDailyBudgetInSAR = personDailyBudgetInSAR * people;
+
+
+        if (isNaN(budget) || budget <= 0 || isNaN(people) || people <= 0) { // Check people count too
             planOutput.innerHTML = `<p class="text-center text-red-500">${(translations[lang] && translations[lang].noPlan) || translations['en'].noPlan}</p>`;
             return;
         }
 
-        const selectedInterests = Array.from(document.querySelectorAll('input[id^="interest-"]:checked')).map(cb => cb.value);
+        const userSelectedInterests = Array.from(document.querySelectorAll('input[id^="interest-"]:checked')).map(cb => cb.value);
+         // If no interests selected by user, consider all default interests for variety
+        const interestsToConsider = userSelectedInterests.length > 0 ? userSelectedInterests : ['heritage', 'museums', 'religious', 'entertainment', 'cafes', 'shopping', 'beaches', 'food'];
+
         if (['makkah', 'madinah'].includes(city)) {
-            if (!selectedInterests.includes('religious')) {
-                selectedInterests.push('religious');
+            if (!interestsToConsider.includes('religious')) {
+                interestsToConsider.push('religious'); // Ensure religious is considered for these cities
             }
         }
 
-        const activitiesForCity = JSON.parse(JSON.stringify(cityData[city] || cityData['default']));
-        let finalHtml = '';
-        let totalTripCostInSAR = 0;
-        
+        // Deep clone activities to avoid modifying original data and shuffle
+        const clonedCityData = JSON.parse(JSON.stringify(cityData[city] || cityData['default']));
         let availableActivities = {};
-        for(const category in activitiesForCity) {
-            availableActivities[category] = [...activitiesForCity[category]].sort(() => 0.5 - Math.random());
+        for(const category in clonedCityData) {
+            availableActivities[category] = clonedCityData[category].sort(() => 0.5 - Math.random());
         }
 
-        for (let day = 1; day <= days; day++) {
-            let remainingBudgetInSAR = budgetInSAR;
-            let dailyCostInSAR = 0;
-            const dayPlan = {};
+        let finalHtml = '';
+        let totalTripCostInSAR = 0; // This will track cost for the whole group
 
-            const categories = ['breakfast', 'heritage', 'lunch', 'activity', 'dinner', 'relaxation'];
-            categories.forEach(category => {
-                let potentialActivities = availableActivities[category];
-                if (potentialActivities && potentialActivities.length > 0) {
-                    let filteredActivities = potentialActivities;
-                    if (selectedInterests.length > 0) {
-                        let interestFiltered = potentialActivities.filter(act => selectedInterests.includes(act.interest));
-                        if(interestFiltered.length > 0) {
-                            filteredActivities = interestFiltered;
-                        }
+        const priorityInterests = ['religious', 'heritage', 'museums', 'shopping', 'entertainment', 'cafes', 'food', 'beaches'];
+        const interestToCategoryMap = {
+            religious: ['heritage', 'activity', 'relaxation'],
+            heritage: ['heritage'],
+            museums: ['heritage'], // Stored under heritage category
+            shopping: ['activity'],
+            entertainment: ['activity'],
+            cafes: ['breakfast'],
+            food: ['breakfast', 'lunch', 'dinner'], // food maps to multiple meal categories
+            beaches: ['activity', 'relaxation']
+        };
+        const citiesWithBeaches = ['jeddah', 'dammam', 'khobar', 'jubail', 'yanbu', 'umluj', 'alrais', 'halifax', 'vancouver', 'victoria']; // Add relevant cities
+        const standardCategories = ['breakfast', 'lunch', 'dinner', 'heritage', 'activity', 'relaxation']; // For fallback structure
+
+        for (let day = 1; day <= days; day++) {
+            let currentDayBudget = totalDailyBudgetInSAR; // Use total daily budget for the group
+            let dailyCostInSAR = 0; // Cost for the group for this day
+            const dayPlan = {};
+            const addedCategoriesThisDay = new Set(); // Track categories added this day
+
+            // Create a temporary copy of available activities for this day's planning
+            let tempAvailableActivities = JSON.parse(JSON.stringify(availableActivities));
+
+            // 1. Attempt to add based on prioritized interests (or default interests if none selected)
+            priorityInterests.forEach(interest => {
+                 // Only consider if it's in the user's list OR if no interests were selected
+                if (!interestsToConsider.includes(interest)) {
+                    return; // Skip this priority interest if not relevant
+                }
+
+                // Skip beaches if city doesn't have them
+                if (interest === 'beaches' && !citiesWithBeaches.includes(city)) {
+                    return; // continue to next interest
+                }
+
+                const potentialCategories = interestToCategoryMap[interest] || [];
+
+                for (const category of potentialCategories) {
+                     // Check if an activity for this SPECIFIC category has already been added
+                    if (addedCategoriesThisDay.has(category)) {
+                        continue; // Skip if category slot filled
                     }
 
-                    for (let i = 0; i < filteredActivities.length; i++) {
-                        const activity = filteredActivities[i];
-                        if (activity.cost <= remainingBudgetInSAR) {
-                            dayPlan[category] = activity;
-                            remainingBudgetInSAR -= activity.cost;
-                            dailyCostInSAR += activity.cost;
-                            const originalIndex = availableActivities[category].findIndex(a => a.id === activity.id);
-                            if (originalIndex > -1) {
-                                availableActivities[category].splice(originalIndex, 1);
+                    let activitiesInCategory = tempAvailableActivities[category]; // Use temp list for selection
+                    if (activitiesInCategory && activitiesInCategory.length > 0) {
+                        // Find first affordable activity matching the current priority interest
+                        const foundActivityIndex = activitiesInCategory.findIndex(act => act.interest === interest && (act.cost * people) <= currentDayBudget); // Check cost for all people
+
+                        if (foundActivityIndex > -1) {
+                            const foundActivity = activitiesInCategory[foundActivityIndex]; // Get the activity
+                            dayPlan[category] = foundActivity;
+                            const activityCostForGroup = foundActivity.cost * people;
+                            currentDayBudget -= activityCostForGroup; // Deduct cost for group
+                            dailyCostInSAR += activityCostForGroup;
+                            addedCategoriesThisDay.add(category); // Mark category as added
+
+                            // Remove from TEMP list for this day
+                            activitiesInCategory.splice(foundActivityIndex, 1);
+
+                            // If not 'food', we are done with this interest (as it only fits one category type usually)
+                            if (interest !== 'food') {
+                                return; // Exit category loop for this interest
                             }
-                            break;
+                            // For 'food', continue checking other meal categories (lunch, dinner)
                         }
                     }
                 }
             });
 
-            finalHtml += renderDayPlanCard(dayPlan, day, lang, city, remainingBudgetInSAR);
-            totalTripCostInSAR += dailyCostInSAR;
+             // 2. Fallback: Ensure basic structure (meals, etc.) if not filled by priorities & budget allows
+            standardCategories.forEach(category => {
+                if (!addedCategoriesThisDay.has(category)) { // If category slot still empty
+                    let activitiesInCategory = tempAvailableActivities[category]; // Use temp list
+                    if (activitiesInCategory && activitiesInCategory.length > 0) {
+                        // Try finding an affordable activity matching ANY considered interest first
+                        let foundActivityIndex = activitiesInCategory.findIndex(act => interestsToConsider.includes(act.interest) && (act.cost * people) <= currentDayBudget);
+
+                        // If not found, try finding ANY affordable activity in the category
+                        if (foundActivityIndex === -1) {
+                           foundActivityIndex = activitiesInCategory.findIndex(act => (act.cost * people) <= currentDayBudget);
+                        }
+
+                        if (foundActivityIndex > -1) {
+                           const foundActivity = activitiesInCategory[foundActivityIndex];
+                           dayPlan[category] = foundActivity;
+                           const activityCostForGroup = foundActivity.cost * people;
+                            currentDayBudget -= activityCostForGroup;
+                            dailyCostInSAR += activityCostForGroup;
+                            addedCategoriesThisDay.add(category);
+
+                           // Remove from TEMP list
+                           activitiesInCategory.splice(foundActivityIndex, 1);
+                        }
+                    }
+                }
+            });
+            
+            // After planning the day, update the main availableActivities list based on what was used in dayPlan
+             Object.values(dayPlan).forEach(usedActivity => {
+                for (const cat in availableActivities) {
+                    const originalIndex = availableActivities[cat].findIndex(a => a.id === usedActivity.id);
+                     if (originalIndex > -1) {
+                        availableActivities[cat].splice(originalIndex, 1);
+                        break; // Found and removed, exit inner loop
+                    }
+                }
+            });
+
+
+            finalHtml += renderDayPlanCard(dayPlan, day, lang, city);
+            totalTripCostInSAR += dailyCostInSAR; // Add group's daily cost to total trip cost
         }
 
-        const totalTripCostInSelectedCurrency = Math.round(totalTripCostInSAR * exchangeRates[currency]);
+        // totalTripCostInSAR now represents the total cost for the group over all days
+        const totalTripCostForGroupInSelectedCurrency = Math.round(totalTripCostInSAR * exchangeRates[currency]);
+
         const capitalized = city.replace(/_([a-z])/g, (g) => g[1].toUpperCase());
         const cityTranslationKey = `city${capitalized.charAt(0).toUpperCase() + capitalized.slice(1)}`;
         const cityName = (translations[lang] && translations[lang][cityTranslationKey]) || city.replace(/_/g, ' ');
         const currencyName = (translations[lang] && translations[lang][`currency${currency}`]) || currency;
+        const budgetDisplay = isNaN(budget) ? 'N/A' : budget.toLocaleString('en-US');
 
-        planOutput.innerHTML = `<div class="animate-fade-in"><h2 class="text-3xl font-bold mb-6 text-center">${(translations[lang].planTitleMultiDay || translations['en'].planTitleMultiDay)(cityName, days, budget, currencyName)}</h2>${finalHtml}<div class="mt-6 p-6 bg-card rounded-2xl shadow-lg border border-themed text-center"><p class="text-xl font-bold">${(translations[lang].totalTripCost || translations['en'].totalTripCost)} <span style="color: var(--color-success);">${totalTripCostInSelectedCurrency.toLocaleString('en-US')} ${currencyName}</span></p></div></div>`;
+        // Update title to reflect budget per person
+        const planTitleText = (translations[lang].planTitleMultiDay || translations['en'].planTitleMultiDay)(cityName, days, budgetDisplay, currencyName);
+        const peopleText = people === 1 ? (translations[lang].people_singular || 'person') : (translations[lang].people_plural || 'people');
+
+
+        planOutput.innerHTML = `<div class="animate-fade-in"><h2 class="text-xl md:text-3xl font-bold mb-4 md:mb-6 text-center">${planTitleText}</h2>${finalHtml}<div class="mt-4 md:mt-6 p-4 md:p-6 bg-card rounded-2xl shadow-lg border border-themed text-center"><p class="text-lg md:text-xl font-bold">${(translations[lang].totalTripCost || translations['en'].totalTripCost)} <span style="color: var(--color-success);">${totalTripCostForGroupInSelectedCurrency.toLocaleString('en-US')} ${currencyName}</span> (${people} ${peopleText})</p></div></div>`;
     }
     
     function renderMenu(menu, lang) {
@@ -968,7 +1246,7 @@
         const langT = translations[lang] || translations['en'];
         const menuTitle = langT.menu;
         
-        let html = `<div class="mt-2 pl-4 border-l-2 rtl:border-l-0 rtl:border-r-2" style="border-color: var(--color-primary);"><h4 class="font-semibold text-sm">${menuTitle}</h4><ul class="list-disc list-inside text-sm text-muted">`;
+        let html = `<div class="mt-2 pl-4 border-l-2 rtl:border-l-0 rtl:border-r-2 text-xs md:text-sm" style="border-color: var(--color-primary);"><h4 class="font-semibold">${menuTitle}</h4><ul class="list-disc list-inside text-muted">`;
         menu.forEach(item => {
             const itemName = langT[item.itemKey] || item.itemKey;
             html += `<li class="flex justify-between"><span>${itemName}</span><span>${item.price.toLocaleString('en-US')} ${langT.sar}</span></li>`;
@@ -978,28 +1256,30 @@
     }
 
 
-    function renderDayPlanCard(dayPlan, dayNumber, lang, city, remainingBudget) {
+    function renderDayPlanCard(dayPlan, dayNumber, lang, city) { // Removed remainingBudget param
         const langT = translations[lang] || translations['en'];
-        let cardHtml = `<div class="bg-card p-6 rounded-2xl shadow-lg border border-themed mb-6"><h3 class="text-2xl font-bold mb-4" style="color: var(--color-primary);">${langT.day(dayNumber)}</h3><div class="space-y-4">`;
+        let cardHtml = `<div class="bg-card p-4 md:p-6 rounded-2xl shadow-lg border border-themed mb-4 md:mb-6"><h3 class="text-lg md:text-2xl font-bold mb-3 md:mb-4" style="color: var(--color-primary);">${langT.day(dayNumber)}</h3><div class="space-y-3 md:space-y-4">`;
 
         const sequence = [
             { item: dayPlan.breakfast, icon: '🍳' },
             { item: dayPlan.heritage, icon: '🕌' },
+             { item: dayPlan.museum, icon: '🏛️'}, // If you separate museums later
             { item: dayPlan.lunch, icon: '🍔' },
-            { item: dayPlan.activity, icon: '🛍️' },
+            { item: dayPlan.activity, icon: '🛍️' }, // Covers shopping, entertainment, beaches
             { item: dayPlan.dinner, icon: '🍝' },
-            { item: dayPlan.relaxation, icon: '🌳' },
+            { item: dayPlan.relaxation, icon: '🌳' }, // Covers beaches too
         ];
 
         sequence.forEach(step => {
             if (step.item) {
                 const itemName = langT[step.item.nameKey] || step.item.nameKey.replace(/_/g, ' ');
+                 // Cost shown is per person cost, not group cost
                 const costText = step.item.cost > 0 ? `${step.item.cost.toLocaleString('en-US')} ${langT.sar}` : langT.free;
                 cardHtml += `
                     <div class="pb-2">
                         <div class="flex justify-between items-center">
-                            <h4 class="font-bold text-lg">${step.icon} ${itemName}</h4>
-                            <span class="font-semibold" style="color: var(--color-accent);">${costText}</span>
+                            <h4 class="font-bold text-sm md:text-lg">${step.icon} ${itemName}</h4>
+                            <span class="font-semibold text-sm md:text-base" style="color: var(--color-accent);">${costText}</span>
                         </div>
                         ${step.item.type === 'food' ? renderMenu(step.item.menu, lang) : ''}
                     </div>`;
@@ -1010,7 +1290,7 @@
         return cardHtml;
     }
 
-    function showInitialMessage() { const lang = languageSwitcher.value; if (planOutput.innerHTML.trim() === '' || planOutput.querySelector('.initial-message')) { planOutput.innerHTML = `<div class="text-center text-muted p-8 initial-message"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-4"><path d="M12.22 2h-4.44a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.38"/><path d="M16 2l5 5"/><path d="M15 8h-5"/><path d="M15 12h-5"/><path d="M15 16h-5"/></svg><p>${(translations[lang] && translations[lang].noPlan) || translations['en'].noPlan}</p></div>`; } }
+    function showInitialMessage() { const lang = languageSwitcher.value; if (planOutput.innerHTML.trim() === '' || planOutput.querySelector('.initial-message')) { planOutput.innerHTML = `<div class="text-center text-muted p-6 md:p-8 initial-message"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-4 w-10 h-10 md:w-12 md:h-12"><path d="M12.22 2h-4.44a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.38"/><path d="M16 2l5 5"/><path d="M15 8h-5"/><path d="M15 12h-5"/><path d="M15 16h-5"/></svg><p class="text-sm md:text-base">${(translations[lang] && translations[lang].noPlan) || translations['en'].noPlan}</p></div>`; } }
     
     function populateCurrencies() {
         const lang = languageSwitcher.value;
@@ -1049,7 +1329,7 @@
         
         const amountInSAR = amount / exchangeRates[fromCurrency];
         
-        let resultsHTML = `<div class="mt-4 grid grid-cols-2 md:grid-cols-3 gap-4 text-left rtl:text-right">`;
+        let resultsHTML = `<div class="mt-4 grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 text-left rtl:text-right">`;
         
         const supportedCurrencies = ['SAR', 'USD', 'CAD', 'EUR', 'JPY', 'KRW', 'CNY'];
         for (const toCurrency of supportedCurrencies) {
@@ -1057,7 +1337,7 @@
             
             const convertedAmount = amountInSAR * exchangeRates[toCurrency];
             const toCurrencyName = (translations[lang] && translations[lang][`currency${toCurrency}`]) || translations['en'][`currency${toCurrency}`] || toCurrency;
-            resultsHTML += `<div class="bg-gray-50 dark:bg-gray-800 p-3 rounded-lg border border-themed"><span class="font-bold block text-lg" style="color: var(--color-success);">${convertedAmount.toLocaleString('en-US', { maximumFractionDigits: 2 })}</span><span class="text-sm text-muted">${toCurrencyName}</span></div>`;
+            resultsHTML += `<div class="bg-gray-50 dark:bg-gray-800 p-2 md:p-3 rounded-lg border border-themed"><span class="font-bold block text-base md:text-lg" style="color: var(--color-success);">${convertedAmount.toLocaleString('en-US', { maximumFractionDigits: 2 })}</span><span class="text-xs md:text-sm text-muted">${toCurrencyName}</span></div>`;
         }
         resultsHTML += '</div>';
         conversionResultEl.innerHTML = resultsHTML;
@@ -1107,23 +1387,38 @@
         const lang = languageSwitcher.value;
         if (!promptText) return;
 
-        aiResultEl.innerHTML = `<div class="flex flex-col items-center justify-center gap-2 text-muted"><div class="loader"></div><p>${translations[lang].aiLoading || 'Loading...'}</p></div>`;
+        // --- New Loader HTML ---
+        const loaderHtml = `
+            <div class="loader-container">
+                 <div class="longfazers">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="ai-loader">
+                    <span><span></span><span></span><span></span><span></span></span>
+                    <div class="base">
+                        <span></span>
+                        <div class="face"></div>
+                    </div>
+                </div>
+                <p class="text-muted text-sm md:text-base">${translations[lang].aiLoading || 'Loading...'}</p>
+            </div>`;
+        aiResultEl.innerHTML = loaderHtml;
         aiGenerateBtn.disabled = true;
 
         try {
             const langMap = { ar: 'Arabic', en: 'English', ja: 'Japanese', es: 'Spanish', it: 'Italian', pt: 'Portuguese', ko: 'Korean', zh: 'Chinese' };
             const languageName = langMap[lang] || 'English';
             
-            const selectedCountryName = countrySelect.options[countrySelect.selectedIndex].text;
-            const refusalTextTemplate = translations[lang].aiInvalidCountry || translations['en'].aiInvalidCountry;
-            const refusalMessage = refusalTextTemplate(selectedCountryName);
+            const refusalTextTemplate = translations[lang].aiInvalidCountryOrCanada || translations['en'].aiInvalidCountryOrCanada;
+            const refusalMessage = refusalTextTemplate; // Use the translation directly
 
-            const textPrompt = `You are a tour guide assistant. The user is planning a trip to "${selectedCountryName}".
+            const textPrompt = `You are a tour guide assistant for Saudi Arabia and Canada.
 The user asked about "${promptText}".
-First, verify if "${promptText}" is a landmark located within "${selectedCountryName}".
-If it is, provide a brief, engaging, one-paragraph tourist description for it in ${languageName}.
-If it is NOT in "${selectedCountryName}", you MUST reply with ONLY the following text, exactly as written, in ${languageName}: "${refusalMessage}"
+First, verify if "${promptText}" is a known landmark located within "Saudi Arabia" OR "Canada".
+If it is, provide a brief, engaging, one-paragraph tourist description for it in ${languageName}. Include the country name (Saudi Arabia or Canada) in the description.
+If it is NOT in either Saudi Arabia or Canada, or if it's not a recognizable landmark, you MUST reply with ONLY the following text, exactly as written, in ${languageName}: "${refusalMessage}"
 Do not add any apologies or extra phrases.`;
+
 
             const description = await generateText(textPrompt);
 
@@ -1135,14 +1430,21 @@ Do not add any apologies or extra phrases.`;
                  aiResultEl.innerHTML = `<p class="text-orange-500">${description}</p>`;
             } else {
                 // It's a valid description, now get the image
-                const imagePrompt = `A beautiful, realistic, high-quality photograph of the landmark: ${promptText}, located in ${selectedCountryName}.`;
+                // Try to extract country from description for better image prompt, otherwise just use landmark name
+                let imagePrompt = `A beautiful, realistic, high-quality photograph of the landmark: ${promptText}.`;
+                if (description.toLowerCase().includes('saudi arabia')) {
+                    imagePrompt = `A beautiful, realistic, high-quality photograph of the landmark: ${promptText}, located in Saudi Arabia.`
+                } else if (description.toLowerCase().includes('canada')) {
+                     imagePrompt = `A beautiful, realistic, high-quality photograph of the landmark: ${promptText}, located in Canada.`
+                }
+
                 const imageUrl = await generateImage(imagePrompt);
 
-                let resultHtml = '<div class="flex flex-col md:flex-row gap-6 items-center animate-fade-in">';
+                let resultHtml = '<div class="flex flex-col md:flex-row gap-4 md:gap-6 items-center animate-fade-in">';
                 if (imageUrl) {
-                    resultHtml += `<img src="${imageUrl}" alt="${promptText}" class="w-full md:w-1/3 h-auto rounded-lg shadow-md border border-themed">`;
+                    resultHtml += `<img src="${imageUrl}" alt="${promptText}" class="w-full md:w-1/3 h-auto rounded-lg shadow-md border border-themed max-h-48 object-cover">`;
                 }
-                resultHtml += `<p class="text-base leading-relaxed ${imageUrl ? 'md:w-2/3' : 'w-full'}">${description}</p>`;
+                resultHtml += `<p class="text-sm md:text-base leading-relaxed ${imageUrl ? 'md:w-2/3' : 'w-full'}">${description}</p>`;
                 resultHtml += '</div>';
                 aiResultEl.innerHTML = resultHtml;
             }
@@ -1194,6 +1496,7 @@ Do not add any apologies or extra phrases.`;
         // The app will now use the static rates defined at the top of the script.
         populateCurrencies();
         handleConversion();
+        showInitialMessage(); // Ensure initial message is shown
     });
 </script>
 
